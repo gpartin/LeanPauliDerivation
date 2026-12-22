@@ -53,6 +53,16 @@ run_cmd do
 #print axioms action_sum
 #print axioms action_sharp
 #print axioms corner_sum
+#print axioms transverse_half
+#print axioms same_weight_decision
+#print axioms Phase.history_turn
+#print axioms Contact.reference_spin
+#print axioms Contact.reverse_reference
+#print axioms Contact.slope
+#print axioms Contact.sign_controls
+#print axioms Contact.paired_counts
+#print axioms Contact.common_input
+#print axioms Receiver.first_response
 
 /- Reject a regression to an assumed commutator, an independent normalization
 or a second spectral state. Inspect proof and type dependencies together. -/
@@ -73,6 +83,16 @@ run_cmd do
         ``C19Heisenberg.shell_square, ``along_blocks, ``native_filter, ``directional_product,
         ``covariance_gap, ``polarization_bound]),
       (``action_sharp, [``prepared_eigen, ``action_charge_eq, ``total_equality]),
+      (``same_weight_decision, [``transverse_half, ``share_rephase, ``sharp_direction,
+        ``action_charge_eq, ``embed_pair, ``polarization_bound]),
+      (``Phase.history_turn, [``Phase.phase_potential, ``LeanEinstein.Stage1.equations_of_motion,
+        ``LeanEinstein.V37Substrate.action]),
+      (``Contact.common_input, [``Contact.same_input, ``transverse_half, ``Contact.uniform_contrast,
+        ``LeanEinstein.Stage1.incident_expansion, ``LeanEinstein.Stage1.bond_reciprocal]),
+      (``Receiver.first_response, [``Receiver.next_transverse, ``Receiver.projected_step,
+        ``LeanEinstein.v37_site_slope, ``LeanEinstein.Stage1.incident_is_native,
+        ``LeanEinstein.Stage1.FreelyEvolves, ``Receiver.side_power, ``filter2]),
+      (``Contact.paired_counts, [``Contact.reverse_gap, ``Contact.contrast]),
       (``corner_sum, [``embed_pair, ``embed_spin, ``both_copies, ``action_charge_eq,
         ``measured_weight, ``native_filter, ``total_bound])] do
     let mut todo := [root]
