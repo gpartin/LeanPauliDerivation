@@ -1,3 +1,47 @@
 # LeanPauliDerivation
 
-Spin uncertainty for C19 Dirac wave packets. The pinned V3.7 action and equations are unchanged. Proofs in development.
+**The three spin uncertainty inequalities hold exactly for the cubical Dirac readout on every nonzero finite packet.** Either polarization of a localized rest spinor attains equality for the perpendicular pair. All results use natural units with $\hbar=1$.
+
+[Proof](LeanPauliDerivation.lean) · [Stages and pins](STAGES.md) · [Audit](Audit.lean)
+
+## What the bound says
+
+Let $S_a$ be the spin generator on one of the three coordinate axes. For any cyclic ordering $(a,b,c)$, Lean proves
+
+$$
+\Delta S_a\,\Delta S_b \geq \frac{|\langle S_c\rangle|}{2},
+\qquad
+(\Delta S_a)^2+\langle S_a\rangle^2=\frac14 .
+$$
+
+If spin along one axis has zero spread, its mean is either $+1/2$ or $-1/2$. Each other axis then has zero mean and spread $1/2$, the largest possible value. The perpendicular product is $1/4$. The right side depends on the state. There is no universal positive lower bound for every pair on every state.
+
+| Stage | Lean result | What establishes it |
+| --- | --- | --- |
+| 1 | [Corner algebra](LeanPauliDerivation.lean#L23) | The minus embedding transfers the cyclic rotation commutators. The plus embedding transfers the spin square. Both represent the same generator. |
+| 2 | [Packet moments](LeanPauliDerivation.lean#L70) | A common four-component norm, Hermitian spin operators and centering give the exact variance and preserve the imaginary part of the overlap. |
+| 3 | [Bound and sharpness](LeanPauliDerivation.lean#L197) | The imported Heisenberg packet estimate bounds the overlap. Both rest polarizations attain equality on every normalized finite envelope. No larger coefficient works. |
+| 4 | [Same packet](LeanPauliDerivation.lean#L298) | The existing C19 position–momentum inequality and the three spin bounds apply together to one localized finite spectral sum with nonzero intensity. |
+
+## What comes from the framework
+
+The [V3.7 action and equations](https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481) enter through the pinned C19Core library. [LeanDiracDerivation](https://github.com/gpartin/LeanDiracDerivation/blob/3dea633b9ffa47e35a7635211b951ea493977ada/LeanDirac/LorentzSpin.lean) supplies the rotation generators built from signed corner flips, the nonzero scale selected by rotation closure, and their action on both four-component copies. [LeanHeisenbergDerivation](https://github.com/gpartin/leanheisenbergderivation/tree/2a47943df4a08d96b7f576be3936fb00bf2bd116) supplies the finite packet, spinor norm, spectral construction and scalar Cauchy bound.
+
+There are two appearances of one half. The spin eigenvalues come from the normalized rotation algebra. The factor multiplying the third mean comes from taking the imaginary part of a centered inner product. The proof checks that this coefficient is optimal. No new matrices, fitted coefficients or changes to the substrate are needed.
+
+The spin inequality is kinematic. Once the cubical representation is available, the proof uses its algebra and normalized squared amplitudes. It does not use a particular time evolution, require a uniform background for the inequality, or deduce a detector law from the action. The spectral example uses the free mass-19 reference sector. A finite envelope can mix frequencies. The result makes no assertion of nonlinear stability, persistent localization, or an experimental Born rule.
+
+## Verification
+
+With Lean 4.36.0 and Python installed, run the following from the repository root.
+
+```sh
+lake exe cache get
+python -X utf8 verify.py
+```
+
+The verifier builds the library, rejects unapproved axioms in local declarations and checks that the two endpoint proofs depend on the intended imports. The audit prints the action and both equations of motion separately from the dependencies of the spin bound. All tests use exact algebra on a finite window of the infinite lattice. There is no random seed or numerical tolerance.
+
+The workspace registry can verify the same revision with `python -X utf8 c19.py verify LeanPauliDerivation`. LeanPool is not a dependency.
+
+The verification harness adapts the [MIT-licensed Heisenberg harness](https://github.com/gpartin/leanheisenbergderivation/blob/2a47943df4a08d96b7f576be3936fb00bf2bd116/verify.py). The original notice is retained in [LICENSE](LICENSE).
