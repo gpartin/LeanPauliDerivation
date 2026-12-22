@@ -38,6 +38,21 @@ run_cmd do
 #print axioms maximum_spread
 #print axioms optimal_factor
 #print axioms joint_packet
+#print axioms copies_orthogonal
+#print axioms spread8_embed
+#print axioms corner_fractions
+#print axioms covariance_gap
+#print axioms sharp_sum
+#print axioms both_attain_sum
+#print axioms measured_weight
+#print axioms native_variance_sum
+#print axioms action_charge_eq
+#print axioms exhaust_action
+#print axioms action_uncertainty
+#print axioms action_gap
+#print axioms action_sum
+#print axioms action_sharp
+#print axioms corner_sum
 
 /- Reject a regression to an assumed commutator, an independent normalization
 or a second spectral state. Inspect proof and type dependencies together. -/
@@ -50,7 +65,16 @@ run_cmd do
       ``C19Heisenberg.Packet.dot_bound, ``C19Heisenberg.dirac_uncertainty,
       ``LeanDirac.finiteSpectralDiracField]),
       (``optimal_factor, [``both_spins, ``LeanDirac.native_cubical_spin_scale_eq_half,
-        ``C19Heisenberg.rest_eq, ``C19Heisenberg.spinor_readings])] do
+         ``C19Heisenberg.rest_eq, ``C19Heisenberg.spinor_readings]),
+      (``corner_fractions, [``embed_pair, ``embed_spin, ``both_copies, ``projection_density]),
+      (``action_uncertainty, [``LeanEinstein.V37Substrate.action, ``Action.action_odd,
+        ``LeanDirac.periodic_integrated_positive_packet_charge_bridge,
+        ``LeanDirac.periodic_cell4_synthesis_real_pair, ``LeanDirac.canonical_spectral_readout_positive_phase,
+        ``C19Heisenberg.shell_square, ``along_blocks, ``native_filter, ``directional_product,
+        ``covariance_gap, ``polarization_bound]),
+      (``action_sharp, [``prepared_eigen, ``action_charge_eq, ``total_equality]),
+      (``corner_sum, [``embed_pair, ``embed_spin, ``both_copies, ``action_charge_eq,
+        ``measured_weight, ``native_filter, ``total_bound])] do
     let mut todo := [root]
     let mut seen : NameSet := {}
     while !todo.isEmpty do

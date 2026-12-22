@@ -16,3 +16,13 @@ Target a snapshot of the V3.7 free cubical spinor sector in lattice units with â
 4. Instantiate the result on the very same finite spectral Dirac packet as the Heisenberg theorem, including interference and its full halo. Verify all local declarations using only standard Lean axioms. Keep the exact finite-spacing position correction.
 
 The finite packet is spatial data at one instant. Localization need not preserve pure positive energy. A physical detector model, a particle interpretation of the density and nonlinear time evolution lie outside these claims.
+
+## Strengthening the same results
+
+The [extension plan](EXTENSIONS.md) records the provider decisions. The direct imports are unchanged at the package level. The original file is preserved in LeanPauliDerivation/Basic.lean.
+
+1. `embed_pair`, `copies_orthogonal`, `mean8_embed`, `spread8_embed` and `corner_fractions` compare both eight-corner copies to the windowed four-component measurements.
+2. `mode_weight` and `measured_weight` compute the two weights using native transverse modes. `action_charge_eq` and `exhaust_action` identify their sum with an action variation. `corner_action` compares both sector readings with this very same normalization. This uses a nonzero positive-frequency preparation on a finite periodic lattice.
+3. `covariance_gap` and `directional_uncertainty` give the exact excess and bound for arbitrary directions. `action_uncertainty` uses arbitrary unit measurement axes. `sharp_sum`, `corner_sum` and `action_sharp` establish the three-axis bound and sharpness. Zero momentum supports both equality cases for every nonzero torus side length.
+
+The rotation normalization and choice of squared-amplitude observables remain explicit. V3.7 supplies the total normalization via its kinetic term. The potential is identical at the two velocity arguments. No dynamical selection of spin measurements is claimed.
