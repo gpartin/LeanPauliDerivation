@@ -49,6 +49,10 @@ There are two appearances of one half. The spin eigenvalues come from the normal
 
 The general spin inequality is kinematic. Once the cubical representation is available, the proof uses its algebra and normalized squared amplitudes. It does not use a particular time evolution, require a uniform background for the inequality, or deduce a detector law from the action. The spectral example uses the free mass-19 reference sector. A finite envelope can mix frequencies. The result makes no assertion of nonlinear stability, persistent localization, or an experimental Born rule.
 
+## Spin, phase and first contact in v1.2.0
+
+[Phase and receiver results](PHASE.md) give the sharp-state angular law, the global phase symmetry of both V3.7 equations and the response of a receiver over one free update. Both transverse side weights are equal for either rest polarization. A separate coherent reference can distinguish relative phases. Counting the signs of that contrast requires explicit hypotheses, and individual detector outcomes remain open.
+
 ## Verification
 
 With Lean 4.36.0 and Python installed, run the following from the repository root.
