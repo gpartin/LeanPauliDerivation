@@ -1,7 +1,15 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
+Authors: G. D. Partin
+-/
+
+
 import LeanPauliDerivation.Corners
 import LeanPauliDerivation.Moments
 
 /-! The positive and negative spin weights reconstruct every directional mean. -/
+
 
 noncomputable section
 namespace C19Pauli
@@ -10,7 +18,7 @@ open Complex (I)
 open scoped ComplexConjugate
 
 theorem projection_density (u : Direction) (hu : u.dot u = 1)
-    (r : ℝ) (hr : r^2 = 1) (z : CubicalCell4) :
+    (r : ℝ) (hr : r ^ 2 = 1) (z : CubicalCell4) :
     cubicalCell4Density (projectSpin u r z) = cubicalCell4Density z / 2 + r * entry u z := by
   have h (w : CubicalCell4) :
       cubicalCell4Inner (projectSpin u r z) w = cubicalCell4Inner z (projectSpin u r w) := by
@@ -29,11 +37,12 @@ theorem projection_density (u : Direction) (hu : u.dot u = 1)
 
 variable {ι : Type} (s : Finset ι) (F : ι → CubicalCell4)
 
+/-- Ratio of projected intensity to the total intensity of the same finite family. -/
 def fraction (u : Direction) (r : ℝ) : ℝ :=
   power s (fun k => projectSpin u r (F k)) / power s F
 
 theorem spin_fraction (hn : 0 < power s F) (u : Direction) (hu : u.dot u = 1)
-    (r : ℝ) (hr : r^2 = 1) : fraction s F u r = 1/2 + r * mean s F u := by
+    (r : ℝ) (hr : r ^ 2 = 1) : fraction s F u r = 1/2 + r * mean s F u := by
   unfold fraction
   have h : power s (fun k => projectSpin u r (F k)) =
       power s F / 2 + r * moment s F u := by
@@ -43,10 +52,8 @@ theorem spin_fraction (hn : 0 < power s F) (u : Direction) (hu : u.dot u = 1)
   unfold mean
   field_simp
 
-theorem fraction_nonneg (hn : 0 < power s F) (u : Direction) (r : ℝ) :
-    0 ≤ fraction s F u r := by
-  exact div_nonneg (Finset.sum_nonneg fun _ _ =>
-    Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _) hn.le
+theorem fraction_nonneg (u : Direction) (r : ℝ) : 0 ≤ fraction s F u r :=
+  div_nonneg (power_nonneg s _) (power_nonneg s F)
 
 theorem spin_weights (hn : 0 < power s F) (u : Direction) (hu : u.dot u = 1) :
     fraction s F u 1 + fraction s F u (-1) = 1 ∧
@@ -59,7 +66,7 @@ theorem spin_weights (hn : 0 < power s F) (u : Direction) (hu : u.dot u = 1) :
   constructor <;> ring
 
 theorem corner_fractions (p : Packet) (G : SpinField) (hn : 0 < intensity p.s G)
-    (b : Bool) (u : Direction) (hu : u.dot u = 1) (r : ℝ) (hr : r^2 = 1) :
+    (b : Bool) (u : Direction) (hu : u.dot u = 1) (r : ℝ) (hr : r ^ 2 = 1) :
     mass8 p (fun x => project8 u r (embed b (G x))) / mass8 p (fun x => embed b (G x)) =
       1/2 + r * mean8 p (fun x => embed b (G x)) u := by
   rw [weight8_embed, mean8_embed]

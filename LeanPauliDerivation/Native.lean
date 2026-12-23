@@ -1,8 +1,16 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
+Authors: G. D. Partin
+-/
+
+
 import LeanPauliDerivation.Weights
 import LeanDirac.PositiveFrequencyPacketBridge
 
 /-! Spin weights computed before Fourier synthesis from the two native channels.
 The charge comparison is global on the periodic lattice. -/
+
 
 noncomputable section
 namespace C19Pauli
@@ -10,6 +18,7 @@ open LeanDirac C19Heisenberg
 open Complex (I)
 open scoped ComplexConjugate
 
+/-- Two-channel block of the spin projection for direction u and sign r. -/
 def filter2 (u : Direction) (r : ℝ) (q : UniformCell2) : UniformCell2 :=
   fun j => (1/2 : ℂ) * q j + r * block u q j
 
@@ -27,7 +36,7 @@ theorem projected_blocks (u : Direction) (r : ℝ) (z : CubicalCell4) :
   exact ⟨rfl, rfl⟩
 
 theorem scaled_two_density (c : ℝ) (q : UniformCell2) :
-    uniformCell2Density (fun j => c * q j) = c^2 * uniformCell2Density q := by
+    uniformCell2Density (fun j => c * q j) = c ^ 2 * uniformCell2Density q := by
   simp [uniformCell2Density, Complex.normSq_ofReal, pow_two]
   ring
 
@@ -89,23 +98,24 @@ theorem project_synthesis (A : PeriodicCubicMomentum L → CubicalCell4)
 
 theorem parseval_power (A : PeriodicCubicMomentum L → CubicalCell4) :
     periodicAveragedDiracDensity (periodicCell4Synthesis L A) = power Finset.univ A := by
-  have h := periodic_cell4_synthesis_real_pair L A A
-  have hs (z : CubicalCell4) : cubicalCell4RealPair z z = cubicalCell4Density z := by
-    simpa only [cubicalCell4Inner, Complex.re_sum, Complex.ofReal_re, cubicalCell4RealPair]
-      using congrArg Complex.re (inner_self z)
-  simp_rw [hs] at h
-  exact h
+  simpa only [periodicAveragedDiracDensity, power, cubical_cell4_real_pair_self] using
+    periodic_cell4_synthesis_real_pair L A A
 
+/-- Positive mass-shell energy at the quantized momentum of this mode. -/
 def energy (k : PeriodicCubicMomentum L) := shellEnergy (periodicQuantizedMomentum L k)
 
 variable (q : PeriodicCubicMomentum L → UniformCell2)
 
+/-- Positive-frequency Dirac amplitudes obtained from the two transverse channels. -/
 def modes (k : PeriodicCubicMomentum L) := spinor (periodicQuantizedMomentum L k) (q k)
 
+/-- Four-component field synthesized over the periodic lattice. -/
 def wave := periodicPositiveSpectralPacket L chi0 energy q
 
+/-- Spatial average of the positive-frequency native phase charge. -/
 def charge := periodicAveragedNativePositiveCharge L energy q
 
+/-- Integrated projected weight computed directly from the input Fourier amplitudes. -/
 def raw (u : Direction) (r : ℝ) : ℝ := ∑ k,
   nativeWeight u r chi0 (energy k)
     (c19ContinuumSpeed * periodicQuantizedMomentum L k 0)
@@ -144,7 +154,9 @@ theorem charge_pos (hq : ∃ k, q k ≠ 0) : 0 < charge q := by
   exact Finset.sum_pos' (fun _ _ => Complex.normSq_nonneg _)
     ⟨j, Finset.mem_univ _, Complex.normSq_pos.mpr hj⟩
 
+/-- Spin mean computed before synthesis from the difference of the two weights. -/
 def nativeMean (u : Direction) := (raw q u 1 - raw q u (-1)) / (2 * charge q)
+/-- Spin variance from the two input weights and their total charge. -/
 def nativeVar (u : Direction) := raw q u 1 * raw q u (-1) / charge q ^ 2
 
 theorem native_moments (hq : ∃ k, q k ≠ 0) (u : Direction) (hu : u.dot u = 1) :

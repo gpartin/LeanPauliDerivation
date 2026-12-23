@@ -1,6 +1,14 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
+Authors: G. D. Partin
+-/
+
+
 import LeanPauliDerivation.Action
 
 /-! Directional bounds with the normalized V3.7 phase charge and sharp witnesses. -/
+
 
 noncomputable section
 namespace C19Pauli
@@ -10,8 +18,10 @@ open scoped ComplexConjugate
 
 variable {L : ℕ} [NeZero L] (q : PeriodicCubicMomentum L → UniformCell2)
 
+/-- Half the difference of the two action-normalized spin fractions. -/
 def reading (u : Direction) := (share q u 1 - share q u (-1)) / 2
 
+/-- The three coordinate means read from the same periodic packet. -/
 def polarization : Direction :=
   ⟨reading q (axisDir 0), reading q (axisDir 1), reading q (axisDir 2)⟩
 
@@ -46,15 +56,16 @@ theorem action_gap (hq : ∃ k, q k ≠ 0) (u v : Direction)
     reading_eq q hq u hu, reading_eq q hq v hv, ← cov_formula _ _ hp]
   exact covariance_gap _ _ hp u v
 
-def prepared (L : ℕ) [NeZero L] (i : Fin 2) (k : PeriodicCubicMomentum L) : UniformCell2 :=
+/-- A basis polarization at zero momentum with all other modes empty. -/
+def prepared (L : ℕ) (i : Fin 2) (k : PeriodicCubicMomentum L) : UniformCell2 :=
   if k = 0 then basis i else 0
 
-theorem prepared_live (L : ℕ) [NeZero L] (i : Fin 2) : ∃ k, prepared L i k ≠ 0 := by
+theorem prepared_live (L : ℕ) (i : Fin 2) : ∃ k, prepared L i k ≠ 0 := by
   refine ⟨0, ?_⟩
   intro h
   simpa [prepared, basis] using congrFun h i
 
-theorem prepared_eigen (L : ℕ) [NeZero L] (i : Fin 2) (k : PeriodicCubicMomentum L) :
+theorem prepared_eigen (L : ℕ) (i : Fin 2) (k : PeriodicCubicMomentum L) :
     along (axisDir 0) (modes (prepared L i) k) =
       fun j => ((if i = 0 then -1/2 else 1/2 : ℝ) : ℂ) * modes (prepared L i) k j := by
   rw [along_axis]
@@ -63,13 +74,7 @@ theorem prepared_eigen (L : ℕ) [NeZero L] (i : Fin 2) (k : PeriodicCubicMoment
     have hz : periodicQuantizedMomentum L 0 = 0 := by
       funext j
       simp [periodicQuantizedMomentum]
-    simp only [modes, hz, prepared, ↓reduceIte, spinor, canonicalSpectralMomentumReadout]
-    rw [canonical_spectral_readout_positive_phase _ _ _ _ _ (shell_pos 0).ne']
-    funext j
-    fin_cases i <;> fin_cases j <;>
-      norm_num [standardCubicalSpin, standardCubicalPlaneBivector, standardCubicalGamma,
-        cubicalStandardAlphaX, cubicalStandardAlphaY, normalizedPositiveFrequencyEmbedding,
-        positivePauliSpatial, basis] <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+    simpa only [modes, hz, prepared, ↓reduceIte] using zero_momentum_basis_eigen i
   · simp only [modes, prepared, ite_eq_right hk, spinor, canonicalSpectralMomentumReadout]
     rw [canonical_spectral_readout_positive_phase _ _ _ _ _ (shell_pos _).ne']
     funext j
@@ -132,25 +137,23 @@ def cornerShare (b : Bool) (u : Direction) (r : ℝ) : ℝ :=
 theorem corner_share_eq (b : Bool) (u : Direction) (r : ℝ) :
     cornerShare q b u r = share q u r := by
   rw [share_eq]
-  simp only [cornerShare, embed_project, embed_pair, inner_self, ← Finset.mul_sum,
-    ← Complex.ofReal_sum, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat,
-    Complex.ofReal_re, zero_mul, sub_zero, fraction, power]
-  rw [mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)]
+  simpa only [cornerShare, fraction, power] using
+    embed_weight b Finset.univ (modes q) u r
 
 /-- Either eight-corner sector gives the same action-normalized pair. -/
 theorem corner_action (hq : ∃ k, q k ≠ 0) (b : Bool) (u : Direction) (hu : u.dot u = 1) :
-    (∀ r : ℝ, r^2 = 1 →
+    (∀ r : ℝ, r ^ 2 = 1 →
       cornerShare q b u r = raw q u r / actionCharge q ∧
       0 ≤ cornerShare q b u r ∧ cornerShare q b u r ≤ 1) ∧
     cornerShare q b u 1 + cornerShare q b u (-1) = 1 ∧
     cornerShare q b u 1 * cornerShare q b u (-1) = measuredVariance q u := by
   have hp : 0 < power Finset.univ (modes q) := by rw [native_power]; exact charge_pos q hq
-  have hs (r : ℝ) (hr : r^2 = 1) :
+  have hs (r : ℝ) (hr : r ^ 2 = 1) :
       cornerShare q b u r = 1/2 + r * mean Finset.univ (modes q) u := by
     rw [corner_share_eq, share_eq, spin_fraction _ _ hp u hu r hr]
   have hpos (r : ℝ) : 0 ≤ cornerShare q b u r := by
     rw [corner_share_eq, share_eq]
-    exact fraction_nonneg _ _ hp _ _
+    exact fraction_nonneg Finset.univ (modes q) u r
   refine ⟨?_, ?_, ?_⟩
   · intro r hr
     refine ⟨?_, hpos r, ?_⟩

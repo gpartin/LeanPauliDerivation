@@ -1,8 +1,17 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
+Authors: G. D. Partin
+-/
+
+
+import C19Core.Compatibility.V37
 import LeanPauliDerivation.Native
 
 /-! The positive charge normalization is a velocity pairing of the actual
 V3.7 action. The odd part of the kinetic polynomial extracts its linear
 coefficient exactly, without a small-step hypothesis. -/
+
 
 noncomputable section
 namespace C19Pauli
@@ -14,11 +23,13 @@ namespace Action
 
 open LeanEinstein.V37Substrate
 
+/-- Put the two transverse amplitudes in the first two components of the native field. -/
 def lift2 (q : UniformCell2) : C3
   | 0 => q 0
   | 1 => q 1
   | _ => 0
 
+/-- Vary the velocity along the negative phase direction while keeping the position fixed. -/
 def phaseVelocity (p v : UniformCell2) (t : ℝ) : C3 :=
   lift2 (fun j => v j - t * I * p j)
 
@@ -88,6 +99,9 @@ theorem share_eq (u : Direction) (r : ℝ) :
     share q u r = fraction Finset.univ (modes q) u r := by
   rw [share, measured_weight, action_charge_eq, fraction, native_power, native_filter]
 
+/-- Product of the two spin shares with their common action normalization.
+By `measured_eq`, it equals the spin variance for a nonzero periodic preparation
+and a unit direction. -/
 def measuredVariance (u : Direction) := share q u 1 * share q u (-1)
 
 theorem measured_eq (hq : ∃ k, q k ≠ 0) (u : Direction) (hu : u.dot u = 1) :
