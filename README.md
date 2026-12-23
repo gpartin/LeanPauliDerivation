@@ -67,3 +67,8 @@ The verifier builds the library, rejects unapproved axioms in local declarations
 The workspace registry can verify the same revision with `python -X utf8 c19.py verify LeanPauliDerivation`. LeanPool is not a dependency.
 
 The verification harness adapts the [MIT-licensed Heisenberg harness](https://github.com/gpartin/leanheisenbergderivation/blob/2a47943df4a08d96b7f576be3936fb00bf2bd116/verify.py). The original notice is retained in [LICENSE](LICENSE).
+
+
+## Reviewed LeanPool parity
+
+The main proof library incorporates the reviewed directional covariance and embedding refactors from [LeanPool #1488](https://github.com/LeanPool/lean-pool/pull/1488) and the shared block product used by #1497. The original public phase-response branch is preserved in full, including the distinction between analog weights and exclusive receiver records. The compiled audit independently checks the corner commutator chain and the shared directional proof dependencies.

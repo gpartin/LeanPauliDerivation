@@ -68,10 +68,16 @@ run_cmd do
 or a second spectral state. Inspect proof and type dependencies together. -/
 run_cmd do
   let env ← getEnv
-  for (root, required) in [(``joint_packet, [``LeanDirac.cubical_spin_commutator_01,
+  -- Review now uses the shared directional product in joint_packet. Audit
+  -- the native corner commutator/intertwining chain independently.
+  for (root, required) in [(``C19Pauli.commutator, [``LeanDirac.cubical_spin_commutator_01,
       ``LeanDirac.cubical_spin_commutator_12, ``LeanDirac.cubical_spin_commutator_20,
-      ``LeanDirac.cubical_spin_intertwines_minus, ``LeanDirac.cubical_spin_intertwines_plus,
-      ``LeanDirac.cubical_spin_component_square, ``LeanDirac.standard_cubical_spin_is_hermitian,
+      ``LeanDirac.cubical_spin_intertwines_minus]),
+      (``C19Pauli.both_copies, [``LeanDirac.cubical_spin_intertwines_minus,
+        ``LeanDirac.cubical_spin_intertwines_plus]),
+      (``C19Pauli.component_square, [``LeanDirac.standard_spin_component_square]),
+      (``joint_packet, [``block_product, ``along_blocks, ``directional_product,
+        ``covariance_gap, ``LeanDirac.standard_cubical_spin_is_hermitian,
       ``C19Heisenberg.Packet.dot_bound, ``C19Heisenberg.dirac_uncertainty,
       ``LeanDirac.finiteSpectralDiracField]),
       (``optimal_factor, [``both_spins, ``LeanDirac.native_cubical_spin_scale_eq_half,
