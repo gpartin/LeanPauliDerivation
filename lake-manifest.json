@@ -5,8 +5,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/leanheisenbergderivation.git",
-      "rev": "6b1deda8c9231604795710401f955a145060bd94",
-      "inputRev": "6b1deda8c9231604795710401f955a145060bd94",
+      "rev": "14931f9140676e753f3b88ecd29d1520693adce4",
+      "inputRev": "14931f9140676e753f3b88ecd29d1520693adce4",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -17,8 +17,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanDiracDerivation.git",
-      "rev": "df4c975160d32574fe09907f4f179e0e0972002f",
-      "inputRev": "df4c975160d32574fe09907f4f179e0e0972002f",
+      "rev": "75718806f18c53429acbafd907627b794a8ea7ce",
+      "inputRev": "75718806f18c53429acbafd907627b794a8ea7ce",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -29,8 +29,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/C19Core.git",
-      "rev": "49a92eebe11889fa9c152906d7bf5aa3e10b93ff",
-      "inputRev": "49a92eebe11889fa9c152906d7bf5aa3e10b93ff",
+      "rev": "08d4e14fc0b26857a08f631224cb58794a5abeae",
+      "inputRev": "08d4e14fc0b26857a08f631224cb58794a5abeae",
       "subDir": null,
       "scope": "",
       "inherited": false,
