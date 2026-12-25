@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Exact Spin Uncertainty and Sharp Covariance Bounds in the Cubical Dirac Readout}
+\author{Greg Partin\\Emergent Physics Lab\\\href{https://orcid.org/0009-0004-0327-6528}{ORCID: 0009-0004-0327-6528}}
+\date{December 25, 2026}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+The C19 cubical Dirac construction supplies normalized spin generators through signed corner flips and their representations. We establish exact spin uncertainty relations for nonzero finite packets and derive sharp arbitrary-direction covariance and variance-sum identities from the positive-frequency periodic phase charge of the V3.7 action. The bound is exact at finite lattice size within the specified spin representation. Equality is attained by both rest polarizations. The formalization distinguishes algebraic spin moments and integrated analog fractions from physical detector probabilities.
+\end{abstract}
+\section{Declared model}
+Let $\Psi_i,\chi_i\in\C^3$ on the cubic lattice $\Z^3$, with $\rho_\Psi=\norm{\Psi_i}^2$, $\rho_\chi=\norm{\chi_i}^2$, and $W_i=\chi_i\times\Psi_i$. The C19 neighborhood consists of the six unit face offsets of weight 2 and twelve edge offsets (exactly two nonzero entries, each $\pm1$) of weight 1. The center is not a bond. In lattice units the V3.7 substrate fixes $\chi_0=19$, $\kappa=19$, and $\chi$ kinetic weight $B=1$. On a finite periodic lattice its native action has kinetic energy $\tfrac12\sum_i(\norm{\dot\Psi_i}^2+\norm{\dot\chi_i}^2)$ and potential
+\begin{align}
+U={}&\sum_i\left[\frac{(\rho_\chi-361)^6}{4\,19^8}
++\frac{\rho_\chi\rho_\Psi}{2}+\frac{\rho_\Psi^2}{4}\right]\\
+&+\sum_{i,d}w_d\left[\frac{\norm{W_i-W_{i+d}}^2}{2\cdot361}
++\frac{\norm{\chi_i-\chi_{i+d}}^2}{2}\right]. \nonumber
+\end{align}
+Both bond directions are counted. Define
+$G_i=\sum_d w_d(W_i-W_{i+d})$ and $H_i=\sum_d w_d(\chi_i-\chi_{i+d})$. The force equations, expressed with componentwise complex conjugation denoted by an overbar, are
+\begin{align}
+\ddot{\Psi}_i&=-(\rho_\Psi+\rho_\chi)\Psi_i-\frac{2}{361}G_i\times\overline{\chi_i},\\
+\ddot{\chi}_i&=-\left(\rho_\Psi+\frac{3(\rho_\chi-361)^5}{19^8}\right)\chi_i
+-\frac{2}{361}\overline{\Psi_i}\times G_i-2H_i.
+\end{align}
+For the discrete time theorem, the left sides are replaced by the centered difference $(q_{n+1}-2q_n+q_{n-1})/h^2$ in the respective field; all right sides are evaluated at the current layer. On the infinite lattice the equations are obtained from local incident variations, not from an assumed convergent sum of background energies. These definitions are fixed inputs of the formalization, not independently established physical laws. No SI calibration is made; the readouts use normalized model units.
+
+\section{Corner representation and finite packets}
+The pinned Dirac proof builds signed corner flips on a cube and transports the rotation algebra through two orthogonal four-component embeddings. Its normalized spin generators $S_a$ satisfy, for cyclic $(a,b,c)$,
+\[
+[S_a,S_b]=i S_c,\qquad S_a^\dagger=S_a,\qquad S_a^2=I/4 .
+\]
+The half-spin normalization comes from the nonzero rotation scale fixed by closure in the cubical representation. We do not posit different matrices for the two corner copies. The embeddings each double the squared norm; this common factor cancels in normalized moments and fractions.
+
+Take a nonzero four-component finite packet $F$ in a summation window containing the packet, with total intensity $I=\sum_x\norm{F(x)}^2>0$. For each axis use the normalized mean $m_a=\langle F,S_aF\rangle/I$ and variance $V_a=\norm{(S_a-m_a)F}^2/I$. Hermiticity ensures that $m_a$ is real and $S_a^2=I_{\rm op}/4$ gives $V_a=1/4-m_a^2$. The imaginary part of the centered overlap is half the commutator expectation. Cauchy--Schwarz therefore yields
+\[
+\sqrt{V_aV_b}\ge\tfrac12|m_c|,
+\qquad V_a+m_a^2=\tfrac14 .
+\]
+If one variance is zero, its mean is $\pm1/2$, while both perpendicular means vanish and their variances equal $1/4$. Both rest polarizations, multiplied by a finite normalized envelope, realize these equalities. The coefficient $1/2$ cannot be increased uniformly. This kinematic proof needs no time evolution, and the position--momentum inequality from the Heisenberg formalization also applies to a localized finite spectral sum with the required support conditions.
+
+\section{Directional identity}
+Write $m=(m_x,m_y,m_z)$ and $S_u=\sum_a u_aS_a$ for real $u$. The transported algebra yields
+\[
+S_uS_v=\frac{u\cdot v}{4}I_{\rm op}
++\frac i2S_{u\times v}.
+\]
+Then $V_u=|u|^2/4-(u\cdot m)^2$ and the centered real covariance is $C_{uv}=u\cdot v/4-(u\cdot m)(v\cdot m)$. Expanding and using the Gram identity in three dimensions gives
+\begin{align}
+V_uV_v-C_{uv}^2-\frac{((u\times v)\cdot m)^2}{4}
+=\frac{|u\times v|^2(1-4|m|^2)}{16}.
+\end{align}
+Taking the variance in direction $m$ proves $|m|^2\le1/4$ (if $m=0$ the result is immediate). Thus the covariance gap is nonnegative, and
+\[
+\sqrt{V_uV_v}\ge\tfrac12|(u\times v)\cdot m|,\qquad
+V_x+V_y+V_z=\tfrac34-|m|^2\ge\tfrac12.
+\]
+For comparison, the state-independent qubit spin bounds are well established \cite{abbott}. The sum bound remains positive even for zero polarization, for which each pairwise commutator expectation vanishes. Both signs of a coordinate rest polarization have variances $0,1/4,1/4$ in the aligned and perpendicular directions, and saturate the sum. The formulas are standard spin moment consequences once the representation is available; the C19-specific claim is that the same normalized generators and fractions are realized by the existing corner and action readouts.
+
+\section{Positive-frequency periodic realization}
+Take a periodic cube of nonzero side length $L$, with a nonzero field of complex two-channel amplitudes $q_k$ on its discrete momenta, on the specified free mass-19 positive-frequency spectral shell. For a unit direction $u$ the opposite spin projectors follow from $S_u^2=I_{\rm op}/4$:
+\[
+\Pi_{u,\pm}=\tfrac12 I_{\rm op}\pm S_u,\qquad
+\Pi_{u,+}\Pi_{u,-}=0,\quad \Pi_{u,+}+\Pi_{u,-}=I_{\rm op}.
+\]
+The odd part of the native kinetic Lagrangian under a velocity change in the phase direction gives the real phase pairing. The potential cancels because the field is held fixed in both evaluations; this is not a changed evolution law. With the positive-frequency shell weight $E_k>0$, the integrated pairing has total $Q\propto\sum_k E_k\norm{q_k}^2$ (common periodic normalization cancels). The normalized sign fractions are
+\[
+s_{\pm}=\frac{\sum_k E_k\norm{\Pi_{u,\pm}q_k}^2}
+{\sum_k E_k\norm{q_k}^2}.
+\]
+Fourier orthogonality identifies the projected synthesized totals on the torus; pointwise replacement is not licensed because interference can change density. Both corner embeddings give the same fractions. They are nonnegative and sum to one; their difference gives $2m_u$, and $s_+s_-=1/4-m_u^2=V_u$ for unit $u$. This recovers the directional covariance gap and the exact three-axis sum for the charge-normalized analog moments. The zero-momentum specialization supplies sharpness at every positive periodic side length.
+
+\section{Formal endpoints and reproducibility}
+LeanPool PR \href{https://github.com/LeanPool/lean-pool/pull/1488}{\#1488} merged at \href{https://github.com/LeanPool/lean-pool/tree/77e523477ab49024198855a8f4e939b992c7a811}{77e523477ab4...}. The challenge submission in \texttt{C19Pauli/Submission.lean} contains:
+\begin{itemize}
+\item \texttt{problem\_optimal\_factor}: optimal universal commutator coefficient;
+\item \texttt{problem\_corner\_action}: agreement, exhaustiveness and variance of normalized corner and action fractions;
+\item \texttt{problem\_action\_gap} and \texttt{problem\_action\_uncertainty}: exact covariance gap and uncertainty for arbitrary unit analyzer axes;
+\item \texttt{problem\_corner\_sum} and \texttt{problem\_action\_sharp}: three-axis bound and both equality preparations.
+\end{itemize}
+Checkout \href{https://github.com/gpartin/LeanPauliDerivation/tree/4c0db710ca5829745667ab531051e2e2903c5713}{4c0db710ca58...}; use Lean 4.36.0, pinned Lake dependencies, \texttt{lake exe cache get}, and \texttt{python -X utf8 verify.py}. The verifier checks compiled declarations and intended imports including the action pairing. Directional proofs are exact under their stated normalizations. The positive-frequency integrated argument does not generalize to arbitrary mixed-frequency local charge, and finite envelopes may mix frequencies. The action pairing is a prescribed analog readout, not an empirical rule for assigning probabilities to detector events. The theorem does not establish persistent nonlinear localization, physical rotation of an entire lattice, or a calibrated laboratory spin measurement.
+\section*{Data availability, verification and disclosure}
+The cited public Lean files, pinned dependencies and accepted LeanPool artifact provide the machine-checkable mathematical record. The accepted submission is not experimental validation of the substrate. The manuscript was prepared with AI assistance from the public proof and explanatory documentation. The author attribution is to the owner of the cited research; the formal statements and limitations, not this narrative alone, define the demonstrated result.
+
+\begin{thebibliography}{9}
+\bibitem{core} G. D. Partin, \emph{C19Core}, action and stationarity, pin \href{https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481}{256162ba4119...}, 2026.
+\bibitem{dirac} G. D. Partin, \emph{Lean LFM-to-Dirac Derivation}, \href{https://github.com/gpartin/LeanDiracDerivation}{public Lean repository}, 2026.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, CADE 28, pp. 625--635 (2021). \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{abbott} A. A. Abbott et al., Tight state-independent uncertainty relations for qubits, Mathematics \textbf{4}, 8 (2016). \href{https://doi.org/10.3390/math4010008}{doi:10.3390/math4010008}.
+\bibitem{heis} G. D. Partin, \emph{LeanHeisenbergDerivation}, \href{https://github.com/LeanPool/lean-pool/pull/1485}{LeanPool PR 1485}, 2026.
+\bibitem{artifact} G. D. Partin, \emph{LeanPauliDerivation}, \href{https://github.com/gpartin/LeanPauliDerivation}{repository}; \href{https://github.com/LeanPool/lean-pool/pull/1488}{LeanPool PR 1488}, 2026.
+\end{thebibliography}
+\end{document}

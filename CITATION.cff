@@ -10,3 +10,14 @@ repository-code: "https://github.com/gpartin/LeanPauliDerivation"
 keywords:
   - "Lean 4"
   - "formal verification"
+
+preferred-citation:
+  type: report
+  title: "Exact Spin Uncertainty and Sharp Covariance Bounds in the Cubical Dirac Readout"
+  authors:
+    - family-names: "Partin"
+      given-names: "Greg"
+      orcid: "https://orcid.org/0009-0004-0327-6528"
+  year: 2026
+  doi: "10.5281/zenodo.25642137"
+  url: "https://github.com/gpartin/LeanPauliDerivation/blob/main/paper/paper.pdf"

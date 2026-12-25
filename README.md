@@ -72,3 +72,11 @@ The verification harness adapts the [MIT-licensed Heisenberg harness](https://gi
 ## Reviewed LeanPool parity
 
 The main proof library incorporates the reviewed directional covariance and embedding refactors from [LeanPool #1488](https://github.com/LeanPool/lean-pool/pull/1488) and the shared block product used by #1497. The original public phase-response branch is preserved in full, including the distinction between analog weights and exclusive receiver records. The compiled audit independently checks the corner commutator chain and the shared directional proof dependencies.
+
+## Research manuscript
+
+Greg Partin (2026), **Exact Spin Uncertainty and Sharp Covariance Bounds in the Cubical Dirac Readout**.
+[Read the paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/paper.tex) ·
+[Paper citation and license](paper/README.md).
+Published preprint: [DOI 10.5281/zenodo.25642137](https://doi.org/10.5281/zenodo.25642137).
+The manuscript is licensed under CC BY-NC-ND 4.0; the existing code license is unchanged.
