@@ -17,7 +17,7 @@ rev = "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2"
 [[require]]
 name = "LeanHeisenbergDerivation"
 git = "https://github.com/gpartin/leanheisenbergderivation.git"
-rev = "13f6be2bac4aa0ebc89d6c0aa97f52d17d92ef33"
+rev = "d4db001e354488dc94e33ba4712c8003ebfb1e3b"
 
 [leanOptions]
 warningAsError = true
