@@ -55,7 +55,7 @@ The general spin inequality is kinematic. Once the cubical representation is ava
 
 ## Verification
 
-With Lean 4.36.0 and Python installed, run the following from the repository root.
+With Lean 4.37.0 and Python installed, run the following from the repository root.
 
 ```sh
 lake exe cache get
