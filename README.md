@@ -86,3 +86,7 @@ The manuscript is licensed under CC BY-NC-ND 4.0; the existing code license is u
 ## Independent TauCeti target
 
 The independent TauCeti Pauli matrix map is compared to the actual native spin generator read from the two component basis inputs. The rotation to conventional coordinates, both native blocks, product, commutator, determinant, traceless Hermitian range and projected weights have explicit theorem endpoints. A crossed-axis input gives two nonzero weights. This is a finite free-spin mathematical readout, not a detector or occupation result. The pinned library is [TauCeti 8da081f](https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8). See [`TauCetiComparison.lean`](LeanPauliDerivation/TauCetiComparison.lean). The earlier Physlib comparison remains unchanged.
+
+## Independent Mathlib Hilbert operator comparison
+
+The independent TauCeti matrix comparison additionally recovers the finite Hilbert operator via Mathlib’s `Matrix.toEuclideanLin` and its adjoint theorem. Both spinor blocks, projection operators, the native norm-squared weights and complementary outcome sum are explicit. This establishes equivalent mathematical readouts to the earlier Physlib qubit API, not the same library type or any physical measurement result. See [`MathlibHilbertComparison.lean`](LeanPauliDerivation/MathlibHilbertComparison.lean).
