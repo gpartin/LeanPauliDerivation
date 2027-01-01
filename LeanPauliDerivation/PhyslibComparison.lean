@@ -79,8 +79,10 @@ def spin (u : Direction) : Qubit →L[ℂ] Qubit :=
 theorem spin_readout (u : Direction) (v : UniformCell2) :
     spin u (encode v) = encode (block u v) := by
   unfold spin
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.smul_apply, pauli_x_readout, pauli_y_readout, pauli_z_readout]
+  change ((u.z / 2 : ℝ) : ℂ) • Qubit.pauli 1 (encode v) +
+    ((u.y / 2 : ℝ) : ℂ) • Qubit.pauli 2 (encode v) -
+    ((u.x / 2 : ℝ) : ℂ) • Qubit.pauli 3 (encode v) = _
+  rw [pauli_x_readout, pauli_y_readout, pauli_z_readout]
   apply FiniteHilbertSpace.ext
   ext j
   fin_cases j <;>
@@ -94,8 +96,8 @@ def spectralProjection (u : Direction) (r : ℝ) : Qubit →L[ℂ] Qubit :=
 theorem projected_readout (u : Direction) (r : ℝ) (v : UniformCell2) :
     spectralProjection u r (encode v) = encode (filter2 u r v) := by
   unfold spectralProjection
-  rw [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.smul_apply, spin_readout]
+  change (1 / 2 : ℂ) • encode v + (r : ℂ) • spin u (encode v) = _
+  rw [spin_readout]
   change (1 / 2 : ℂ) • encode v + (r : ℂ) • encode (block u v) = _
   rw [← encode_smul, ← encode_smul, ← encode_add]
   rfl
