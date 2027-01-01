@@ -27,6 +27,9 @@ def encode (v : UniformCell2) : Qubit := ⟨WithLp.toLp 2 v⟩
 theorem encode_add (v w : UniformCell2) :
     encode (fun j => v j + w j) = encode v + encode w := rfl
 
+theorem encode_sub (v w : UniformCell2) :
+    encode (fun j => v j - w j) = encode v - encode w := rfl
+
 theorem encode_smul (c : ℂ) (v : UniformCell2) :
     encode (fun j => c * v j) = c • encode v := rfl
 
@@ -83,10 +86,10 @@ theorem spin_readout (u : Direction) (v : UniformCell2) :
     ((u.y / 2 : ℝ) : ℂ) • Qubit.pauli 2 (encode v) -
     ((u.x / 2 : ℝ) : ℂ) • Qubit.pauli 3 (encode v) = _
   rw [pauli_x_readout, pauli_y_readout, pauli_z_readout]
-  apply FiniteHilbertSpace.ext
-  ext j
-  fin_cases j <;>
-    simp [encode, block, sub_eq_add_neg, smul_eq_mul] <;> ring
+  rw [← encode_smul, ← encode_smul, ← encode_smul, ← encode_add, ← encode_sub]
+  congr 1
+  funext j
+  fin_cases j <;> simp [block] <;> ring
 
 /-- The actual imported Hilbert operator, not a new definition of the
 native filter. -/
@@ -98,7 +101,6 @@ theorem projected_readout (u : Direction) (r : ℝ) (v : UniformCell2) :
   unfold spectralProjection
   change (1 / 2 : ℂ) • encode v + (r : ℂ) • spin u (encode v) = _
   rw [spin_readout]
-  change (1 / 2 : ℂ) • encode v + (r : ℂ) • encode (block u v) = _
   rw [← encode_smul, ← encode_smul, ← encode_add]
   rfl
 
