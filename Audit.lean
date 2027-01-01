@@ -119,3 +119,44 @@ run_cmd do
 #print axioms C19Pauli.PhyslibComparison.spectral_weight_eq
 #check C19Pauli.PhyslibComparison.transverse_basis_witness
 #print axioms C19Pauli.PhyslibComparison.transverse_basis_witness
+
+#check C19Pauli.TauCetiComparison.generator_eq
+#print axioms C19Pauli.TauCetiComparison.generator_eq
+#check C19Pauli.TauCetiComparison.both_native_blocks
+#print axioms C19Pauli.TauCetiComparison.both_native_blocks
+#check C19Pauli.TauCetiComparison.native_product
+#print axioms C19Pauli.TauCetiComparison.native_product
+#check C19Pauli.TauCetiComparison.native_commutator
+#print axioms C19Pauli.TauCetiComparison.native_commutator
+#check C19Pauli.TauCetiComparison.native_determinant
+#print axioms C19Pauli.TauCetiComparison.native_determinant
+#check C19Pauli.TauCetiComparison.native_range
+#print axioms C19Pauli.TauCetiComparison.native_range
+#check C19Pauli.TauCetiComparison.both_native_projections
+#print axioms C19Pauli.TauCetiComparison.both_native_projections
+#check C19Pauli.TauCetiComparison.projected_weight
+#print axioms C19Pauli.TauCetiComparison.projected_weight
+#check C19Pauli.TauCetiComparison.crossed_axis_witness
+#print axioms C19Pauli.TauCetiComparison.crossed_axis_witness
+
+run_cmd do
+  let env ← getEnv
+  for (root, required) in [(``C19Pauli.TauCetiComparison.both_native_blocks, [``C19Pauli.along_blocks, ``TauCeti.pauli]),
+      (``C19Pauli.TauCetiComparison.native_product, [``C19Pauli.TauCetiComparison.nativeGenerator, ``C19Pauli.TauCetiComparison.generator_eq, ``TauCeti.pauli_mul_pauli]),
+      (``C19Pauli.TauCetiComparison.native_commutator, [``TauCeti.pauli_mul_sub_mul_pauli]),
+      (``C19Pauli.TauCetiComparison.native_determinant, [``TauCeti.det_pauli]),
+      (``C19Pauli.TauCetiComparison.native_range, [``TauCeti.exists_pauli_eq_iff]),
+      (``C19Pauli.TauCetiComparison.projected_weight, [``C19Pauli.nativeWeight, ``TauCeti.pauli])] do
+    let mut todo := [root]
+    let mut seen : NameSet := {}
+    while !todo.isEmpty do
+      let n := todo.head!
+      todo := todo.tail!
+      if seen.contains n then continue
+      seen := seen.insert n
+      if let some ci := env.find? n then
+        for d in ci.getUsedConstantsAsSet do
+          if !seen.contains d then todo := d :: todo
+    for k in required do
+      unless seen.contains k do throwError "{root} no longer uses {k}"
+    logInfo m!"Verified independent target dependencies of {root}"
