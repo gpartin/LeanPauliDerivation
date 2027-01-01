@@ -105,7 +105,8 @@ theorem projection_readout (u : Direction) (r : ℝ) (v : UniformCell2) :
     Matrix.one_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec]
   change (1 / 2 : ℂ) • v + (r : ℂ) • (fun j => (1 / 2 : ℂ) *
     (TauCeti.pauli (coordinates u)).mulVec v j) = filter2 u r v
-  rw [spin_readout] <;> rfl
+  rw [spin_readout]
+  rfl
 
 theorem both_native_projections (u : Direction) (r : ℝ) (z : CubicalCell4) :
     top (projectSpin u r z) = importedProjection u r (top z) ∧
