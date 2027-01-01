@@ -19,5 +19,10 @@ name = "LeanHeisenbergDerivation"
 git = "https://github.com/gpartin/leanheisenbergderivation.git"
 rev = "d4db001e354488dc94e33ba4712c8003ebfb1e3b"
 
+[[require]]
+name = "Physlib"
+git = "https://github.com/leanprover-community/physlib.git"
+rev = "1086452ebb02c5a1390630040c8ccf2f857d510e"
+
 [leanOptions]
 warningAsError = true

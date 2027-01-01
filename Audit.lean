@@ -114,3 +114,8 @@ run_cmd do
     for k in required do
       unless seen.contains k do throwError "{root} no longer uses {k}"
     logInfo m!"Verified dependencies of {root} ({required.length} required links)"
+
+#check C19Pauli.PhyslibComparison.spectral_weight_eq
+#print axioms C19Pauli.PhyslibComparison.spectral_weight_eq
+#check C19Pauli.PhyslibComparison.transverse_basis_witness
+#print axioms C19Pauli.PhyslibComparison.transverse_basis_witness
