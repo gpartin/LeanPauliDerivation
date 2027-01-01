@@ -82,3 +82,7 @@ Published preprint: [DOI 10.5281/zenodo.25642137](https://doi.org/10.5281/zenodo
 The manuscript is licensed under CC BY-NC-ND 4.0; the existing code license is unchanged.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+## Independent TauCeti target
+
+The independent TauCeti Pauli matrix map is compared to the actual native spin generator read from the two component basis inputs. The rotation to conventional coordinates, both native blocks, product, commutator, determinant, traceless Hermitian range and projected weights have explicit theorem endpoints. A crossed-axis input gives two nonzero weights. This is a finite free-spin mathematical readout, not a detector or occupation result. The pinned library is [TauCeti 8da081f](https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8). See [`TauCetiComparison.lean`](LeanPauliDerivation/TauCetiComparison.lean). The earlier Physlib comparison remains unchanged.
