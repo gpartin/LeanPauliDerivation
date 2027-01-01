@@ -160,3 +160,41 @@ run_cmd do
     for k in required do
       unless seen.contains k do throwError "{root} no longer uses {k}"
     logInfo m!"Verified independent target dependencies of {root}"
+
+#check C19Pauli.MathlibHilbertComparison.independent_pauli_adjoint
+#print axioms C19Pauli.MathlibHilbertComparison.independent_pauli_adjoint
+#check C19Pauli.MathlibHilbertComparison.operator_readout
+#print axioms C19Pauli.MathlibHilbertComparison.operator_readout
+#check C19Pauli.MathlibHilbertComparison.both_hilbert_projections
+#print axioms C19Pauli.MathlibHilbertComparison.both_hilbert_projections
+#check C19Pauli.MathlibHilbertComparison.hilbert_operator_weights
+#print axioms C19Pauli.MathlibHilbertComparison.hilbert_operator_weights
+#check C19Pauli.MathlibHilbertComparison.hilbert_complementary_pair
+#print axioms C19Pauli.MathlibHilbertComparison.hilbert_complementary_pair
+#check C19Pauli.MathlibHilbertComparison.hilbert_nonzero_projection_witness
+#print axioms C19Pauli.MathlibHilbertComparison.hilbert_nonzero_projection_witness
+
+run_cmd do
+  let env ← getEnv
+  for (root, required) in [(``C19Pauli.MathlibHilbertComparison.independent_pauli_adjoint, [``Matrix.toEuclideanLin_conjTranspose_eq_adjoint, ``TauCeti.isHermitian_pauli]),
+      (``C19Pauli.MathlibHilbertComparison.operator_readout, [``C19Pauli.TauCetiComparison.spin_readout]),
+      (``C19Pauli.MathlibHilbertComparison.both_hilbert_projections, [``C19Pauli.projected_blocks]),
+      (``C19Pauli.MathlibHilbertComparison.hilbert_operator_weights, [``C19Pauli.nativeWeight, ``C19Pauli.MathlibHilbertComparison.hilbert_projection_norm]),
+      (``C19Pauli.MathlibHilbertComparison.hilbert_complementary_pair, [``C19Pauli.MathlibHilbertComparison.projection_operator_readout]),
+      (``C19Pauli.MathlibHilbertComparison.hilbert_nonzero_projection_witness, [``C19Pauli.TauCetiComparison.crossed_axis_witness])] do
+    let mut todo := [root]
+    let mut seen : NameSet := {}
+    while !todo.isEmpty do
+      let n := todo.head!
+      todo := todo.tail!
+      if seen.contains n then continue
+      seen := seen.insert n
+      if let some ci := env.find? n then
+        for d in ci.getUsedConstantsAsSet do
+          if !seen.contains d then todo := d :: todo
+    for k in required do
+      unless seen.contains k do throwError "{root} no longer uses {k}"
+    logInfo m!"Verified independent operator dependencies of {root}"
+
+#check C19Pauli.MathlibHilbertComparison.both_hilbert_blocks
+#print axioms C19Pauli.MathlibHilbertComparison.both_hilbert_blocks
