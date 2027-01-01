@@ -28,10 +28,8 @@ theorem read_sub (v w : UniformCell2) :
 theorem read_smul (a : ℂ) (v : UniformCell2) :
     readInput (fun j => a * v j) = a • readInput v := rfl
 
-theorem read_injective : Function.Injective readInput := by
-  intro v w h
-  funext j
-  exact congrArg (fun x : Carrier => x j) h
+theorem read_injective : Function.Injective readInput :=
+  WithLp.toLp_injective 2
 
 theorem read_norm_sq (v : UniformCell2) :
     ‖readInput v‖ ^ 2 = uniformCell2Density v := by
@@ -71,13 +69,13 @@ theorem both_hilbert_blocks (u : Direction) (v : CubicalCell4) :
   exact ⟨rfl, rfl⟩
 
 def projectionOperator (u : Direction) (r : ℝ) : Carrier →L[ℂ] Carrier :=
-  (1 / 2 : ℂ) • (1 : Carrier →L[ℂ] Carrier) + (r : ℂ) • spinOperator u
+  matrixOperator (projectionMatrix u r)
 
 theorem projection_operator_readout (u : Direction) (r : ℝ) (v : UniformCell2) :
     projectionOperator u r (readInput v) = readInput (filter2 u r v) := by
-  change (1 / 2 : ℂ) • readInput v + (r : ℂ) • spinOperator u (readInput v) = _
-  rw [operator_readout, ← read_smul, ← read_smul, ← read_add]
-  rfl
+  rw [projectionOperator, matrix_operator_apply]
+  change readInput (importedProjection u r v) = _
+  rw [projection_readout]
 
 theorem both_hilbert_projections (u : Direction) (r : ℝ) (v : CubicalCell4) :
     projectionOperator u r (readInput (top v)) = readInput (top (projectSpin u r v)) ∧
@@ -111,9 +109,6 @@ theorem hilbert_complementary_pair (u : Direction) (v : UniformCell2) :
 theorem hilbert_nonzero_projection_witness :
     ‖projectionOperator (axisDir 2) 1 (readInput (basis 0))‖ ^ 2 = 1 / 2 ∧
     ‖projectionOperator (axisDir 2) (-1) (readInput (basis 0))‖ ^ 2 = 1 / 2 := by
-  have h := crossed_axis_witness
-  rw [projection_readout, projection_readout] at h
-  rw [hilbert_projection_norm, hilbert_projection_norm]
-  exact h
+  simpa only [hilbert_projection_norm, projection_readout] using crossed_axis_witness
 
 end C19Pauli.MathlibHilbertComparison

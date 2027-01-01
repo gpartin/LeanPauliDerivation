@@ -90,19 +90,23 @@ theorem native_range (A : Matrix (Fin 2) (Fin 2) ℂ) :
       fin_cases i <;> simp [coordinates, u]
     exact ⟨u, by rw [generator_eq, hu, hx]⟩
 
+/-- The shared independent matrix projection; both vector and Hilbert
+readouts use this same matrix. -/
+def projectionMatrix (u : Direction) (r : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  (1 / 2 : ℂ) • 1 + (r : ℂ) • ((1 / 2 : ℂ) • TauCeti.pauli (coordinates u))
+
 /-- Independent spectral projection applied to the full native input. -/
 def importedProjection (u : Direction) (r : ℝ) (v : UniformCell2) : UniformCell2 :=
-  fun j => (1 / 2 : ℂ) * v j + r * (1 / 2 : ℂ) *
-    (TauCeti.pauli (coordinates u)).mulVec v j
+  (projectionMatrix u r).mulVec v
 
 theorem projection_readout (u : Direction) (r : ℝ) (v : UniformCell2) :
     importedProjection u r v = filter2 u r v := by
-  have hs := spin_readout u v
-  funext j
-  have hj := congrFun hs j
-  unfold importedProjection filter2
-  rw [← hj]
-  ring
+  rw [importedProjection, projectionMatrix, Matrix.add_mulVec, Matrix.smul_mulVec,
+    Matrix.one_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec]
+  change (1 / 2 : ℂ) • v + (r : ℂ) • (fun j => (1 / 2 : ℂ) *
+    (TauCeti.pauli (coordinates u)).mulVec v j) = filter2 u r v
+  rw [spin_readout]
+  rfl
 
 theorem both_native_projections (u : Direction) (r : ℝ) (z : CubicalCell4) :
     top (projectSpin u r z) = importedProjection u r (top z) ∧
