@@ -29,7 +29,7 @@ theorem read_smul (a : ℂ) (v : UniformCell2) :
     readInput (fun j => a * v j) = a • readInput v := rfl
 
 theorem read_injective : Function.Injective readInput :=
-  WithLp.toLp_injective
+  WithLp.toLp_injective 2
 
 theorem read_norm_sq (v : UniformCell2) :
     ‖readInput v‖ ^ 2 = uniformCell2Density v := by
