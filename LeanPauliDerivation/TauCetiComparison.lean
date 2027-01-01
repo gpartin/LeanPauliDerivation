@@ -29,7 +29,8 @@ theorem generator_eq (u : Direction) :
 
 theorem coordinates_dot (u v : Direction) :
     coordinates u ⬝ᵥ coordinates v = u.dot v := by
-  simp [coordinates, Direction.dot, dotProduct, Fin.sum_univ_three] <;> ring
+  simp [coordinates, Direction.dot, dotProduct, Fin.sum_univ_three]
+  ring
 
 theorem coordinates_cross (u v : Direction) :
     coordinates u ⨯₃ coordinates v = coordinates (u.cross v) := by
